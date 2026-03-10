@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reel Transcript Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="backdrop"></div>
+
+  <main class="layout">
+    <section class="card hero reveal">
+      <p class="tag">OPEN-SOURCE REEL TOOL</p>
+      <h1>Instagram Reel Transcripts</h1>
+      <p class="lead">
+        Uses yt-dlp + faster-whisper locally. No API key. No cost.
+      </p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="single" role="tab" aria-selected="true">Single</button>
+        <button class="tab" data-tab="bulk" role="tab" aria-selected="false">Bulk</button>
+      </div>
+
+      <!-- Single URL tab -->
+      <div id="tab-single" class="tab-panel">
+        <form id="transcript-form" class="form" autocomplete="off" enctype="multipart/form-data">
+          <label for="reel-url" class="sr-only">Instagram Reel URL</label>
+          <input
+            id="reel-url"
+            name="url"
+            type="url"
+            placeholder="https://www.instagram.com/reel/..."
+            required
+          >
+          <button id="submit-btn" type="submit">Get Transcript</button>
+        </form>
+
+        <details class="auth-box">
+          <summary>&#x1F512; Getting rate-limit or login errors? Upload cookies</summary>
+          <div class="auth-body">
+            <p>Export your Instagram cookies from Chrome/Firefox using the <strong>Get cookies.txt LOCALLY</strong> extension, then upload the file below.</p>
+            <label class="file-label">
+              <input type="file" id="single-cookies" accept=".txt,text/plain">
+              <span id="single-cookies-name">Choose cookies.txt&hellip;</span>
+            </label>
+          </div>
+        </details>
+
+        <div id="status" class="status hidden" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- Bulk URLs tab -->
+      <div id="tab-bulk" class="tab-panel hidden">
+        <form id="bulk-form" autocomplete="off" enctype="multipart/form-data">
+          <label for="bulk-urls" class="note">One URL per line &mdash; up to 20 reels.</label>
+          <textarea
+            id="bulk-urls"
+            class="bulk-textarea"
+            placeholder="https://www.instagram.com/reel/ABC...&#10;https://www.instagram.com/reel/DEF...&#10;https://www.instagram.com/reel/GHI..."
+            rows="6"
+            spellcheck="false"
+          ></textarea>
+          <div class="bulk-actions">
+            <button id="bulk-submit-btn" type="submit">Transcribe All</button>
+            <button id="bulk-copy-all-btn" type="button" class="secondary hidden">Copy All</button>
+          </div>
+        </form>
+
+        <details class="auth-box">
+          <summary>&#x1F512; Getting rate-limit or login errors? Upload cookies</summary>
+          <div class="auth-body">
+            <p>Export your Instagram cookies from Chrome/Firefox using the <strong>Get cookies.txt LOCALLY</strong> extension, then upload the file below. Same file works for the whole batch.</p>
+            <label class="file-label">
+              <input type="file" id="bulk-cookies" accept=".txt,text/plain">
+              <span id="bulk-cookies-name">Choose cookies.txt&hellip;</span>
+            </label>
+          </div>
+        </details>
+
+        <div id="bulk-status" class="status hidden" role="status" aria-live="polite"></div>
+        <ul id="bulk-results" class="bulk-results"></ul>
+      </div>
+    </section>
+
+    <section id="result-panel" class="card output hidden reveal">
+      <div class="output-head">
+        <h2>Transcript</h2>
+        <button id="copy-btn" type="button">Copy</button>
+      </div>
+      <p id="meta" class="meta"></p>
+      <pre id="transcript-output" class="transcript"></pre>
+
+      <h3>Segments</h3>
+      <ul id="segments" class="segments"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
